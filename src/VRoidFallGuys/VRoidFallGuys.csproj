@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Needs two folders of reference assemblies (nothing from the game is included in this repository):
+      BepInExCore  the BepInEx/core folder of a BepInEx 6 IL2CPP x64 build
+      InteropDir   BepInEx/interop, which BepInEx generates inside the Fall Guys folder on first launch
+  -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>VRoidFallGuys</AssemblyName>
+    <RootNamespace>VRoidFallGuys</RootNamespace>
+    <Version>1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <BepInExCore Condition="'$(BepInExCore)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Fall Guys\BepInEx\core</BepInExCore>
+    <InteropDir Condition="'$(InteropDir)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Fall Guys\BepInEx\interop</InteropDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(BepInExCore)/BepInEx.Core.dll;$(BepInExCore)/BepInEx.Unity.IL2CPP.dll;$(BepInExCore)/BepInEx.Unity.Common.dll;$(BepInExCore)/0Harmony.dll;$(BepInExCore)/Il2CppInterop.Runtime.dll;$(BepInExCore)/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(InteropDir)/Il2Cppmscorlib.dll;$(InteropDir)/UnityEngine.CoreModule.dll;$(InteropDir)/UnityEngine.AnimationModule.dll;$(InteropDir)/UnityEngine.ImageConversionModule.dll;$(InteropDir)/UnityEngine.InputLegacyModule.dll" Private="false" />
+  </ItemGroup>
+</Project>
